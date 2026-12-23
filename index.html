@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Puzzle">
+  <meta name="theme-color" content="#a8e0c8">
+  <title>Puzzle</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icone/icona-180.png">
+  <link rel="icon" href="icone/icona-192.png">
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body>
+  <main id="palco"></main>
+
+  <!-- Torna al menu: bisogna tenerlo premuto, così non si esce per sbaglio -->
+  <button id="esci" class="angolo" aria-label="Tieni premuto per tornare al menu"><span>⌂</span></button>
+  <!-- Finché è premuto si rivede la figura intera -->
+  <button id="occhio" class="angolo" aria-label="Tieni premuto per rivedere la figura"><span>👁️</span></button>
+
+  <div id="menu" class="schermo">
+    <h1>PUZZLE</h1>
+    <div id="temi"></div>
+    <!-- Il puzzle dell'Italia: si apre con i 6 stati completati al difficile -->
+    <button id="bonus" aria-label="Puzzle dell'Italia">
+      <div id="bonus-italia"><span id="lucchetto">🔒</span></div>
+      <div id="bandierine"></div>
+      <div id="bonus-stelle"></div>
+    </button>
+    <p id="crediti">Disegni generati con l'AI · Confini delle regioni: ISTAT, openpolis (CC-BY 4.0)</p>
+  </div>
+
+  <div id="figure" class="schermo nascosto">
+    <button id="ai-temi" class="angolo" aria-label="Torna ai temi"><span>⌂</span></button>
+    <h1 id="titolo-tema"></h1>
+    <div id="griglia"></div>
+  </div>
+
+  <div id="livelli" class="schermo nascosto">
+    <button id="indietro" class="angolo" aria-label="Torna alle figure"><span>⌂</span></button>
+    <div id="anteprima"></div>
+    <div id="scelta-livello"></div>
+  </div>
+
+  <div id="fine" class="schermo nascosto">
+    <div class="coppa">🏆</div>
+    <div id="stelle-fine"></div>
+    <div class="pulsanti">
+      <button id="ancora" class="tondo" aria-label="Un altro puzzle a caso">🎲</button>
+      <button id="al-menu" class="tondo secondario" aria-label="Scegli il puzzle"><svg viewBox="0 0 24 24" width="55%" fill="#fff"><rect x="2" y="2" width="9" height="9" rx="2"/><rect x="13" y="2" width="9" height="9" rx="2"/><rect x="2" y="13" width="9" height="9" rx="2"/><rect x="13" y="13" width="9" height="9" rx="2"/></svg></button>
+    </div>
+  </div>
+
+  <div id="ruota" class="schermo">
+    <div class="ipad">▭</div>
+    <h1>GIRA L'IPAD</h1>
+  </div>
+
+  <script src="dati/figure.js"></script>
+  <script src="dati/italia.js"></script>
+  <script src="dati/frasi.js"></script>
+  <script src="voce/elenco.js"></script>
+  <script src="voce.js"></script>
+  <script src="taglio.js"></script>
+  <script src="gioco.js"></script>
+</body>
+</html>
